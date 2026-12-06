@@ -192,7 +192,7 @@ td input[type=number] { width: 4.5em; }
 
 .pitch {
   position: relative;
-  aspect-ratio: 1.62;
+  aspect-ratio: 1.69;
   overflow: hidden;
   border: 1px solid #5b8f7973;
   border-radius: 12px;
@@ -212,3 +212,15 @@ td input[type=number] { width: 4.5em; }
 @media (max-width: 570px) { .pitch { aspect-ratio: 1.05; } .token-name { max-width: 48px; } .stage .segmented { width: 100%; } .stage .segmented button { flex: 1 1 auto; } }
 
 .stage > .segmented { margin-bottom: 10px; }
+
+@media (min-width: 641px) {
+  .apphead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 29px);
+  }
+  .head-controls { display: contents; }
+  .apphead .icon { grid-row: 1; grid-column: 1; align-self: start; margin-top: 5px; }
+  .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
+  .apphead > :last-child { grid-row: 1; grid-column: 2; }
+}
