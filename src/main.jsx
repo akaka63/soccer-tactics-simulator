@@ -7,7 +7,10 @@ function App() {
   return <>
     <main className="wrap">
       <header className="apphead">
-        <span className="icon" aria-hidden="true" style={{ '--tint': "#dff5e5", '--tone': "#226743" }}>⚽</span>
+        <div className="head-controls">
+          <span className="icon" aria-hidden="true">⛶</span>
+          <a className="source-link" href="https://github.com/akaka63/soccer-tactics-simulator">GitHub</a>
+        </div>
         <div><h1>サッカー戦術シミュレーター</h1><p>選手を動かし、パスやランの経路を描く。</p></div>
       </header>
       <Tactics />

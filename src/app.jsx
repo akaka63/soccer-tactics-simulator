@@ -137,43 +137,18 @@ export function Tactics() {
 
   const arrowColor = { pass: '#fff', run: '#fbd271' };
   const stopDrag = () => { drag.current = null; };
-  return <div className="split">
-    <section className="panel stack">
-      <h2>戦術の設定</h2>
-      <div className="row" aria-label="配置">
-        {Object.entries({ attack: '攻撃時', defense: '守備時' }).map(([key, label]) =>
-          <button key={key} aria-pressed={phase === key} onClick={() => { setPhase(key); setStart(null); }}>{label}</button>
-        )}
+  return <div className="split stage-first">
+    <section className="panel stage">
+      <div className="panel-head">
+        <h2>戦術ボード</h2>
+        <div className="legend"><span>自チーム</span>{showAway && <span className="away">相手チーム</span>}</div>
       </div>
-      <div className="fields">
-        {Object.entries(teamName).map(([team, label]) => <Field key={team} label={label}>
-          <select value={board.formations[team]} onChange={event => selectFormation(team, event.target.value)}>
-            {Object.keys(boardFormations).map(name => <option key={name}>{name}</option>)}
-          </select>
-        </Field>)}
-      </div>
-      <label className="check"><input type="checkbox" checked={showAway} onChange={event => setShowAway(event.target.checked)} /> 相手チームを表示</label>
-      <Field label="選手名"><input maxLength={24} value={names[selected]} onChange={event => {
-        const name = event.target.value;
-        setNames(previous => previous.map((value, i) => i === selected ? name : value));
-      }} /></Field>
-      <div className="row">
+      <div className="segmented" role="group" aria-label="ボードの操作">
         {Object.entries({ select: '選手を動かす', pass: 'パスを描く', run: '移動を描く' }).map(([key, label]) =>
           <button key={key} aria-pressed={mode === key} onClick={() => { setMode(key); setStart(null); }}>{label}</button>
         )}
       </div>
-      <div className="row">
-        <button disabled={board.arrows.length === 0} onClick={() => changeBoard(previous => ({ ...previous, arrows: previous.arrows.slice(0, -1) }))}>直前の矢印を消す</button>
-        <button onClick={reset}>初期化</button>
-      </div>
-      <p className="status" aria-live="polite">
-        {mode === 'select'
-          ? '選手をドラッグ。選手を選んで名前を編集できます。キーボードでは矢印キーで移動。'
-          : start ? '終点をタップしてください。' : '始点をタップしてください。'}
-      </p>
-    </section>
-    <section className="panel">
-      <h2>戦術ボード</h2>
+
       <div className="pitch" aria-label="サッカーピッチ" onPointerDown={pointerDown} onPointerMove={pointerMove}
         onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -205,6 +180,35 @@ export function Tactics() {
           </React.Fragment>;
         }))}
       </div>
+    </section>
+    <section className="panel stack">
+      <h2>戦術の設定</h2>
+      <div className="segmented" role="group" aria-label="配置">
+        {Object.entries({ attack: '攻撃時', defense: '守備時' }).map(([key, label]) =>
+          <button key={key} aria-pressed={phase === key} onClick={() => { setPhase(key); setStart(null); }}>{label}</button>
+        )}
+      </div>
+      <div className="fields">
+        {Object.entries(teamName).map(([team, label]) => <Field key={team} label={label}>
+          <select value={board.formations[team]} onChange={event => selectFormation(team, event.target.value)}>
+            {Object.keys(boardFormations).map(name => <option key={name}>{name}</option>)}
+          </select>
+        </Field>)}
+      </div>
+      <label className="check"><input type="checkbox" checked={showAway} onChange={event => setShowAway(event.target.checked)} /> 相手チームを表示</label>
+      <Field label="選手名"><input maxLength={24} value={names[selected]} onChange={event => {
+        const name = event.target.value;
+        setNames(previous => previous.map((value, i) => i === selected ? name : value));
+      }} /></Field>
+      <div className="row">
+        <button disabled={board.arrows.length === 0} onClick={() => changeBoard(previous => ({ ...previous, arrows: previous.arrows.slice(0, -1) }))}>直前の矢印を消す</button>
+        <button onClick={reset}>初期化</button>
+      </div>
+      <p className="status" aria-live="polite">
+        {mode === 'select'
+          ? '選手をドラッグ。選手を選んで名前を編集できます。キーボードでは矢印キーで移動。'
+          : start ? '終点をタップしてください。' : '始点をタップしてください。'}
+      </p>
     </section>
   </div>;
 }
