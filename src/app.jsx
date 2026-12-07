@@ -41,6 +41,7 @@ export function Tactics() {
   const [showAway, setShowAway] = useState(true);
   const [start, setStart] = useState(null);
   const drag = useRef(null);
+  const pitch = useRef(null);
   const board = boards[phase];
 
   function changeBoard(update) {
@@ -137,10 +138,41 @@ export function Tactics() {
 
   const arrowColor = { pass: '#fff', run: '#fbd271' };
   const stopDrag = () => { drag.current = null; };
-  return <div className="split stage-first">
+  function exportBoard() {
+    const svg = pitch.current?.querySelector('svg')?.cloneNode(true);
+    if (!svg) return;
+    svg.setAttribute('width', '840');
+    svg.setAttribute('height', '840');
+    svg.removeAttribute('preserveAspectRatio');
+    const element = (name, attributes) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+      return node;
+    };
+    svg.prepend(element('rect', { width: 100, height: 100, fill: '#214936' }));
+    for (const team of showAway ? ['away', 'home'] : ['home']) {
+      board[team].forEach(({ x, y }, index) => {
+        svg.append(element('circle', { cx: x, cy: y, r: 2.6, fill: team === 'away' ? '#f5b1a1' : '#b7efab' }));
+        const number = element('text', { x, y: y + .8, fill: '#182b22', 'font-size': 2.2, 'text-anchor': 'middle', 'font-family': 'sans-serif' });
+        number.textContent = String(index + 1);
+        svg.append(number);
+        if (team === 'home' && names[index] && names[index] !== number.textContent) {
+          const label = element('text', { x, y: y + 5.5, fill: 'white', 'font-size': 2.1, 'text-anchor': 'middle', 'font-family': 'sans-serif' });
+          label.textContent = names[index];
+          svg.append(label);
+        }
+      });
+    }
+    const href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+    Object.assign(document.createElement('a'), { href, download: 'tactics-' + phase + '.svg' }).click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
+
+  return <div className="split stage-first tactics-workbench">
     <section className="panel stage">
       <div className="panel-head">
         <h2>戦術ボード</h2>
+        <button type="button" className="quiet-action" onClick={exportBoard}>SVGで保存</button>
         <div className="legend"><span>自チーム</span>{showAway && <span className="away">相手チーム</span>}</div>
       </div>
       <div className="segmented" role="group" aria-label="ボードの操作">
@@ -149,7 +181,7 @@ export function Tactics() {
         )}
       </div>
 
-      <div className="pitch" aria-label="サッカーピッチ" onPointerDown={pointerDown} onPointerMove={pointerMove}
+      <div ref={pitch} className="pitch" aria-label="サッカーピッチ" onPointerDown={pointerDown} onPointerMove={pointerMove}
         onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>

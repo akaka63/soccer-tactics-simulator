@@ -224,3 +224,7 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #0f1915; color: var(--ink); --accent: #b5efbd; --surface: #172a21; --well: color-mix(in srgb, #0f1915 72%, #172a21); --line: #274638; --soft-line: #274638; }
+
+.apphead{background:#172b21}.apphead::before{background:repeating-linear-gradient(90deg,transparent 0 42px,#8dbeaa38 43px 44px),repeating-linear-gradient(0deg,transparent 0 42px,#8dbeaa38 43px 44px)}.tactics-workbench .stage{border-color:#406e57}.tactics-workbench .legend{margin-left:auto}.quiet-action{min-height:36px;font-size:.83rem}.pitch{background:radial-gradient(ellipse at center,#2e664f,#1e4b3b)}
